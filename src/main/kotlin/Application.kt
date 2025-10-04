@@ -1,0 +1,65 @@
+import org.slf4j.LoggerFactory
+import picocli.CommandLine
+import picocli.CommandLine.*
+import com.fasterxml.jackson.databind.ObjectMapper
+import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
+import java.io.File
+import java.io.IOException
+
+@Command(
+    name = "Application Example",
+    version = ["Example 1.0"],
+    mixinStandardHelpOptions = true
+)
+class Application : Runnable {
+
+    companion object {
+        private val LOGGER = LoggerFactory.getLogger(Application::class.java)
+        private val YAML_READER = ObjectMapper(YAMLFactory()).findAndRegisterModules().reader()
+    }
+
+    @Option(
+        names = ["-s", "--font-size"],
+        description = ["Font size"]
+    )
+    private var fontSize = 12
+
+    @Parameters(
+        paramLabel = "<word>",
+        defaultValue = "Hello, picocli",
+        description = ["Words to be translated into ASCII art."]
+    )
+    private var words: List<String> = listOf()
+
+    @Option(
+        names = ["-c", "--config"],
+        description = ["Path to config file (YAML or JSON)"]
+    )
+    private var configPath: File? = null
+
+    override fun run() {
+        val config = loadConfig()
+        LOGGER.info("Config content: $config")
+
+        // ... your logic here
+    }
+
+    private fun loadConfig(): AppConfig {
+        if (configPath == null) return AppConfig(fontSize, words)
+
+        return try {
+            YAML_READER.readValue(configPath, AppConfig::class.java)
+        } catch (e: IOException) {
+            throw IOException("Failed to read config file: ${configPath?.absolutePath}", e)
+        }
+    }
+
+    data class AppConfig(
+        val fontSize: Int,
+        val words: List<String>
+    )
+}
+
+fun main(args: Array<String>) {
+    CommandLine(Application()).execute(*args)
+}

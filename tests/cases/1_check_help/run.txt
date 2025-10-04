@@ -1,0 +1,1 @@
+java -jar D:/IdeaProjects/hw-2-labyrinths-kotlin/build/libs/app.jar --help
