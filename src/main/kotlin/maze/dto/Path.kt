@@ -6,6 +6,4 @@ package maze.dto
  *
  * @param points координаты точек пути.
  */
-class Path(val points: Array<Point?>?) {
-}
-
+class Path(val points: Array<Point?>?)

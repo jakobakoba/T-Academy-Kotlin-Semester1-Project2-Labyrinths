@@ -16,4 +16,3 @@ interface Solver {
      */
     fun solve(maze: Maze?, start: Point?, end: Point?): Path?
 }
-

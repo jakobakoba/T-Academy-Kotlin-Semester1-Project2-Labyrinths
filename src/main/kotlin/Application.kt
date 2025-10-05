@@ -1,15 +1,17 @@
-import org.slf4j.LoggerFactory
-import picocli.CommandLine
-import picocli.CommandLine.*
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
 import java.io.File
 import java.io.IOException
+import org.slf4j.LoggerFactory
+import picocli.CommandLine
+import picocli.CommandLine.Command
+import picocli.CommandLine.Option
+import picocli.CommandLine.Parameters
 
 @Command(
     name = "Application Example",
     version = ["Example 1.0"],
-    mixinStandardHelpOptions = true
+    mixinStandardHelpOptions = true,
 )
 class Application : Runnable {
 
@@ -20,20 +22,20 @@ class Application : Runnable {
 
     @Option(
         names = ["-s", "--font-size"],
-        description = ["Font size"]
+        description = ["Font size"],
     )
     private var fontSize = 12
 
     @Parameters(
         paramLabel = "<word>",
         defaultValue = "Hello, picocli",
-        description = ["Words to be translated into ASCII art."]
+        description = ["Words to be translated into ASCII art."],
     )
     private var words: List<String> = listOf()
 
     @Option(
         names = ["-c", "--config"],
-        description = ["Path to config file (YAML or JSON)"]
+        description = ["Path to config file (YAML or JSON)"],
     )
     private var configPath: File? = null
 
@@ -56,7 +58,7 @@ class Application : Runnable {
 
     data class AppConfig(
         val fontSize: Int,
-        val words: List<String>
+        val words: List<String>,
     )
 }
 

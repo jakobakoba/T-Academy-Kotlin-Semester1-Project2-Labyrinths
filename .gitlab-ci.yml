@@ -1,10 +1,11 @@
-image: maven:3.9.11-eclipse-temurin-24-noble
+image: gradle:9.0.0-jdk24
 
-.mvn.cache:
+.gradle.cache:
   cache:
     key: ${CI_COMMIT_REF_SLUG}
     paths:
-      - .m2/repository
+      - .gradle
+      - build
 
 .docker:
   variables:
@@ -21,7 +22,6 @@ image: maven:3.9.11-eclipse-temurin-24-noble
     - echo "$CI_JOB_TOKEN" | docker login gitlab.education.tbank.ru:443 -u gitlab-ci-token --password-stdin
 
 variables:
-  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
   GITLAB_DOCKER_PROXY: gitlab.education.tbank.ru:443/backend-academy-java-2025/lecture-materials/dependency_proxy/containers
 
 workflow:
@@ -37,26 +37,30 @@ stages:
 Run Linter:
   stage: validate
   script:
-    - ./mvnw clean compile -am spotless:check modernizer:modernizer spotbugs:check pmd:check pmd:cpd-check
+    - chmod +x ./gradlew
+    - ./gradlew spotlessCheck
+    - ./gradlew check
 
 Run Test:
   stage: validate
   extends:
-    - .mvn.cache
+    - .gradle.cache
   needs:
     - job: Run Linter
   script:
-    - ./mvnw clean verify
+    - chmod +x ./gradlew
+    - ./gradlew test
 
 Build:
   stage: build
   extends:
-    - .mvn.cache
+    - .gradle.cache
   script:
-    - ./mvnw clean package shade:shade -DskipTests=true -Djacoco.skip=true
+    - chmod +x ./gradlew
+    - ./gradlew build
   artifacts:
     paths:
-      - target/project-1.0.jar
+      - build/libs/hw-2-labyrinths-1.0.jar
 
 Run Black Box Tests:
   stage: blackbox-tests
@@ -65,6 +69,11 @@ Run Black Box Tests:
   needs:
     - job: Build
       artifacts: true
+  dependencies:
+    - Build
   script:
+    - ls -ls build/libs/
+    - chmod +x ./gradlew
     - docker build --build-arg RUNTIME_IMAGE=$GITLAB_DOCKER_PROXY/eclipse-temurin:24-jre -t app .
+    - chmod +x ./tests/run.sh
     - ./tests/run.sh tests/cases
