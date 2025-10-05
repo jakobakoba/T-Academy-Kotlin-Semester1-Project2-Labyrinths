@@ -47,7 +47,7 @@ tasks.jar {
         attributes["Main-Class"] = "ApplicationKt"
     }
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-    from ({
+    from({
         configurations.runtimeClasspath.get()
             .filter { it.name.endsWith(".jar") }
             .map { zipTree(it) }
