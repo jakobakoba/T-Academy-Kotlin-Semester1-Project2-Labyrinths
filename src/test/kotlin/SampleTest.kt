@@ -20,4 +20,3 @@ class SampleTest {
         assertEquals(expectedGrade, grade)
     }
 }
-

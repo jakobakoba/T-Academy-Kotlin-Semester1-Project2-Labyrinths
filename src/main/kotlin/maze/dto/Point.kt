@@ -8,4 +8,3 @@ package maze.dto
  */
 @JvmRecord
 data class Point(val x: Int, val y: Int)
-

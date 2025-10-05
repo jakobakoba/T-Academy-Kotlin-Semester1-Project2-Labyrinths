@@ -1,7 +1,7 @@
 plugins {
     kotlin("jvm") version "2.2.0"
     application
-    id("com.github.johnrengelman.shadow") version "8.1.0"
+    id("com.diffplug.spotless") version "6.25.0"
 }
 
 group = "academy"
@@ -35,18 +35,20 @@ dependencies {
 }
 
 application {
-    mainClass.set("ApplicationKt") // Имя файла без `Kt`: Application.kt → ApplicationKt
-}
-tasks.shadowJar {
-    archiveFileName.set("app.jar")
-    mergeServiceFiles()
-    manifest {
-        attributes(Pair("Main-Class", application.mainClass.get()))
-    }
+    mainClass.set("ApplicationKt")
 }
 tasks.test {
     useJUnitPlatform()
 }
 kotlin {
     jvmToolchain(24)
+}
+spotless {
+    kotlin {
+        ktlint("0.50.0")
+    }
+    kotlinGradle {
+        target("*gradle.kts", "buildSrc/**/*.kt")
+        ktlint("0.50.0")
+    }
 }
