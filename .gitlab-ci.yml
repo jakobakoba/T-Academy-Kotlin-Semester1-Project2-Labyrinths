@@ -68,6 +68,8 @@ Run Black Box Tests:
   needs:
     - job: Build
       artifacts: true
+  dependencies:
+    - Build
   script:
     - chmod +x ./gradlew
     - docker build --build-arg RUNTIME_IMAGE=$GITLAB_DOCKER_PROXY/eclipse-temurin:24-jre -t app .
