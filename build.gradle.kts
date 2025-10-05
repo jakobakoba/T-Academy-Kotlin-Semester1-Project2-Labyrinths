@@ -53,6 +53,9 @@ tasks.jar {
             .map { zipTree(it) }
     })
 }
+tasks.build {
+    dependsOn(tasks.jar)
+}
 kotlin {
     jvmToolchain(24)
 }

@@ -57,6 +57,7 @@ Build:
     - .gradle.cache
   script:
     - chmod +x ./gradlew
+    - ./gradlew build
   artifacts:
     paths:
       - build/libs/hw-2-labyrinths-1.0.jar
@@ -71,6 +72,7 @@ Run Black Box Tests:
   dependencies:
     - Build
   script:
+    - ls -ls build/libs/
     - chmod +x ./gradlew
     - docker build --build-arg RUNTIME_IMAGE=$GITLAB_DOCKER_PROXY/eclipse-temurin:24-jre -t app .
     - chmod +x ./tests/run.sh
