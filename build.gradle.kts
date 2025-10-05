@@ -40,6 +40,19 @@ application {
 tasks.test {
     useJUnitPlatform()
 }
+tasks.jar {
+    archiveBaseName.set("hw-2-labyrinths")
+    archiveVersion.set("1.0")
+    manifest {
+        attributes["Main-Class"] = "ApplicationKt"
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from ({
+        configurations.runtimeClasspath.get()
+            .filter { it.name.endsWith(".jar") }
+            .map { zipTree(it) }
+    })
+}
 kotlin {
     jvmToolchain(24)
 }
