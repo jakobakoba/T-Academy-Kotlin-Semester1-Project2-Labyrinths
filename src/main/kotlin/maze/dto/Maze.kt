@@ -5,4 +5,4 @@ package maze.dto
  *
  * @param cells Массив ячеек лабиринта.
  */
-class Maze(val cells: Array<Array<CellType?>?>?)
+class Maze(val cells: Array<Array<CellType>>)

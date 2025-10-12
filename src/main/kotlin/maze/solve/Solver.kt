@@ -1,4 +1,4 @@
-package maze
+package maze.solve
 
 import maze.dto.Maze
 import maze.dto.Path
