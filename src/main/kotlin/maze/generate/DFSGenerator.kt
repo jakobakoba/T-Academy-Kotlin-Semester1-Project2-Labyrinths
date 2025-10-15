@@ -19,10 +19,10 @@ class DFSGenerator : Generator {
             val cur = stack.removeLast()
 
             val neighbors = listOf(
-                Pair(1, 0),
-                Pair(-1, 0),
-                Pair(0, 1),
-                Pair(0, -1)
+                Pair(2, 0),
+                Pair(-2, 0),
+                Pair(0, 2),
+                Pair(0, -2)
             )
 
             for ((r, c) in neighbors.shuffled()) {
@@ -31,6 +31,7 @@ class DFSGenerator : Generator {
                 if (nr !in 0 until height || nc !in 0 until width || maze.cells[nr][nc] == CellType.PATH) {
                     continue
                 }
+                maze.cells[cur.row + r / 2][cur.col + c / 2] = CellType.PATH
                 maze.cells[nr][nc] = CellType.PATH
                 stack.add(Point(nr, nc))
             }
