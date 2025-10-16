@@ -1,5 +1,6 @@
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
+import java.io.File
 import maze.dto.CellType
 import maze.generate.DFSGenerator
 import maze.generate.PrimGenerator
@@ -73,24 +74,31 @@ class Generate : Runnable {
             }
         }
 
-        if (output == "console") {
-
-            println("#".repeat(width + 2))
-
-            for (i in 0 until maze.cells.size) {
-                print("#")
-                for (j in 0 until maze.cells[0].size) {
-                    if (maze.cells[i][j] == CellType.PATH) {
-                        print(" ")
-                    } else {
-                        print("#")
-                    }
+        val sb = StringBuilder()
+        repeat(width + 2) {
+            sb.append("#")
+        }
+        sb.append("\n")
+        for (i in 0 until maze.cells.size) {
+            sb.append("#")
+            for (j in 0 until maze.cells[0].size) {
+                if (maze.cells[i][j] == CellType.PATH) {
+                    sb.append(" ")
+                } else {
+                    sb.append("#")
                 }
-                println("#")
             }
-            println("#".repeat(width + 2))
-        } else {
+            sb.append("#\n")
+        }
+        repeat(width + 2) {
+            sb.append("#")
+        }
+        sb.append("\n")
 
+        if (output == "console") {
+            print(sb.toString())
+        } else {
+            File(output).writeText(sb.toString())
         }
     }
 }
