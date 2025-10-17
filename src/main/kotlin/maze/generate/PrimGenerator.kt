@@ -10,7 +10,7 @@ class PrimGenerator : Generator {
 
         val randomRow = (0 until height).random()
         val randomCol = (0 until width).random()
-        maze.cells[randomRow][randomCol] = CellType.PATH
+        maze.cells[randomRow][randomCol] = CellType.EMPTY
 
         val check = mutableListOf<Point>()
         if (randomRow - 2 >= 0) {
@@ -32,7 +32,7 @@ class PrimGenerator : Generator {
             val r = cell.row
             val c = cell.col
 
-            maze.cells[r][c] = CellType.PATH
+            maze.cells[r][c] = CellType.EMPTY
 
             check.removeAt(index)
 
@@ -48,29 +48,29 @@ class PrimGenerator : Generator {
 
                 when (chosen) {
                     "up" -> {
-                        if (r - 2 >= 0 && maze.cells[r - 2][c] == CellType.PATH) {
-                            maze.cells[r - 1][c] = CellType.PATH
+                        if (r - 2 >= 0 && maze.cells[r - 2][c] == CellType.EMPTY) {
+                            maze.cells[r - 1][c] = CellType.EMPTY
                             break
                         }
                     }
 
                     "down" -> {
-                        if (r + 2 < height && maze.cells[r + 2][c] == CellType.PATH) {
-                            maze.cells[r + 1][c] = CellType.PATH
+                        if (r + 2 < height && maze.cells[r + 2][c] == CellType.EMPTY) {
+                            maze.cells[r + 1][c] = CellType.EMPTY
                             break
                         }
                     }
 
                     "left" -> {
-                        if (c - 2 >= 0 && maze.cells[r][c - 2] == CellType.PATH) {
-                            maze.cells[r][c - 1] = CellType.PATH
+                        if (c - 2 >= 0 && maze.cells[r][c - 2] == CellType.EMPTY) {
+                            maze.cells[r][c - 1] = CellType.EMPTY
                             break
                         }
                     }
 
                     "right" -> {
-                        if (c + 2 < width && maze.cells[r][c + 2] == CellType.PATH) {
-                            maze.cells[r][c + 1] = CellType.PATH
+                        if (c + 2 < width && maze.cells[r][c + 2] == CellType.EMPTY) {
+                            maze.cells[r][c + 1] = CellType.EMPTY
                             break
                         }
                     }
