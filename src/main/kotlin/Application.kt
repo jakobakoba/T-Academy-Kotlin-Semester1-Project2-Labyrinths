@@ -3,8 +3,12 @@ import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
 import java.io.File
 import maze.dto.CellType
 import maze.dto.Maze
+import maze.dto.Path
+import maze.dto.Point
 import maze.generate.DFSGenerator
 import maze.generate.PrimGenerator
+import maze.solve.AStarSolver
+import maze.solve.DijkstraSolver
 import org.slf4j.LoggerFactory
 import picocli.CommandLine
 import picocli.CommandLine.Command
@@ -44,7 +48,7 @@ class Application : Runnable {
     }
 }
 
-fun printOrSaveMaze(maze: Maze, output: String = "console") {
+fun outputMaze(maze: Maze, output: String = "console") {
     val n = maze.cells.size
     val m = maze.cells[0].size
 
@@ -60,6 +64,44 @@ fun printOrSaveMaze(maze: Maze, output: String = "console") {
             } else {
                 sb.append("#")
             }
+        }
+        sb.append("#\n")
+    }
+    repeat(m + 2) {
+        sb.append("#")
+    }
+    sb.append("\n")
+
+    if (output == "console") {
+        print(sb.toString())
+    } else {
+        File(output).writeText(sb.toString())
+    }
+}
+
+fun outputMazePath(maze: Maze, path: Path?, start: Point, end: Point, output: String = "console") {
+    val n = maze.cells.size
+    val m = maze.cells[0].size
+
+    val pathPoints = path?.points?.toSet() ?: emptySet()
+
+    val sb = StringBuilder()
+    repeat(m + 2) { sb.append("#") }
+    sb.append("\n")
+
+    for (i in 0 until n) {
+        sb.append("#")
+        for (j in 0 until m) {
+            val point = Point(i, j)
+            sb.append(
+                when {
+                    point == start -> "0"
+                    point == end -> "X"
+                    point in pathPoints -> "."
+                    maze.cells[i][j] == CellType.EMPTY -> " "
+                    else -> "#"
+                }
+            )
         }
         sb.append("#\n")
     }
@@ -105,7 +147,7 @@ class Generate : Runnable {
                 error("incorrect algorithm")
             }
         }
-        printOrSaveMaze(maze, output)
+        outputMaze(maze, output)
     }
 }
 
@@ -148,14 +190,20 @@ class Solve : Runnable {
 
     override fun run() {
         val maze: Maze = File(file).readLines().toMaze()
-//        val paths = if (algorithm == "astar") {
-//            AStarSolver().solve(maze, start, end)
-//        } else {
-//            DijkstraSolver().solve(maze, start, end)
-//        }
-
-        printOrSaveMaze(maze, output)
+        val startPoint = start.toPoint()
+        val endPoint = end.toPoint()
+        val path = if (algorithm == "dijkstra") {
+            DijkstraSolver().solve(maze, startPoint, endPoint)
+        } else {
+            AStarSolver().solve(maze, startPoint, endPoint)
+        }
+        outputMazePath(maze, path, startPoint, endPoint, output)
     }
+}
+
+private fun String.toPoint(): Point {
+    val (a, b) = this.split(",").map { it.toInt() }
+    return Point(a, b)
 }
 
 fun main(args: Array<String>) {
