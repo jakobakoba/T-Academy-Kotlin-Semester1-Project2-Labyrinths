@@ -9,8 +9,8 @@ class DFSGenerator : Generator {
         val maze = Maze(Array(height) { Array(width) { CellType.WALL } })
         val stack = mutableListOf<Point>()
 
-        val randomRow = (0 until height).random()
-        val randomCol = (0 until width).random()
+        val randomRow = (0 until height step 2).toList().random()
+        val randomCol = (0 until width step 2).toList().random()
 
         stack.add(Point(randomRow, randomCol))
         maze.cells[randomRow][randomCol] = CellType.EMPTY

@@ -8,8 +8,8 @@ class PrimGenerator : Generator {
     override fun generate(width: Int, height: Int): Maze {
         val maze = Maze(Array(height) { Array(width) { CellType.WALL } })
 
-        val randomRow = (0 until height).random()
-        val randomCol = (0 until width).random()
+        val randomRow = (0 until height step 2).toList().random()
+        val randomCol = (0 until width step 2).toList().random()
         maze.cells[randomRow][randomCol] = CellType.EMPTY
 
         val check = mutableListOf<Point>()
