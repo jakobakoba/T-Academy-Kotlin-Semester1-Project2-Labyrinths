@@ -203,7 +203,7 @@ class Solve : Runnable {
 
 private fun String.toPoint(): Point {
     val (a, b) = this.split(",").map { it.toInt() }
-    return Point(a, b)
+    return Point(a - 1, b - 1)
 }
 
 fun main(args: Array<String>) {
