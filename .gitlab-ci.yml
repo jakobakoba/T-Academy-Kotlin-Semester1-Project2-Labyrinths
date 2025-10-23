@@ -1,4 +1,4 @@
-image: gradle:9.0.0-jdk24
+image: gradle:8.14.0-jdk24
 
 .gradle.cache:
   cache:
@@ -74,6 +74,6 @@ Run Black Box Tests:
   script:
     - ls -ls build/libs/
     - chmod +x ./gradlew
-    - docker build --build-arg RUNTIME_IMAGE=$GITLAB_DOCKER_PROXY/eclipse-temurin:24-jre -t app .
+    - docker build -t app .
     - chmod +x ./tests/run.sh
     - ./tests/run.sh tests/cases
