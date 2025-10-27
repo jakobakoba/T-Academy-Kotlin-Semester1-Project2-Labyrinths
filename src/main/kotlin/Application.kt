@@ -73,7 +73,8 @@ class Generate : Runnable {
             }
 
             else -> {
-                error("incorrect algorithm")
+                println("ОШИБКА: неправильный алгоритм. Ожидается 'dfs' или 'prim'")
+                return
             }
         }
         outputMaze(maze, output)
