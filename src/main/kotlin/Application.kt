@@ -144,7 +144,6 @@ class Solve : Runnable {
                 return
             }
         }
-
         outputMazePath(maze, path, start, end, output)
     }
 }

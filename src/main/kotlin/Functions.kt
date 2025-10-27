@@ -49,6 +49,10 @@ fun outputMaze(maze: Maze, output: String = "console") {
     if (output == "console") {
         print(sb.toString())
     } else {
+        if (!output.endsWith(".txt")) {
+            println("ОШИБКА: Не удалось записать файл, ожидается txt файл.")
+            return
+        }
         File(output).writeText(sb.toString())
     }
 }
@@ -87,6 +91,10 @@ fun outputMazePath(maze: Maze, path: Path?, start: Point, end: Point, output: St
     if (output == "console") {
         print(sb.toString())
     } else {
+        if (!output.endsWith(".txt")) {
+            println("ОШИБКА: Не удалось записать файл, ожидается txt файл.")
+            return
+        }
         File(output).writeText(sb.toString())
     }
 }
