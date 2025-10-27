@@ -119,7 +119,11 @@ class Solve : Runnable {
 
         val path = when (algorithm.lowercase()) {
             "dijkstra" -> DijkstraSolver().solve(maze, startPoint, endPoint)
-            else -> AStarSolver().solve(maze, startPoint, endPoint)
+            "astar" -> AStarSolver().solve(maze, startPoint, endPoint)
+            else -> {
+                println("ОШИБКА: неправильный алгоритм. Ожидается 'dijkstra' или 'astar'")
+                return
+            }
         }
         outputMazePath(maze, path, startPoint, endPoint, output)
     }
