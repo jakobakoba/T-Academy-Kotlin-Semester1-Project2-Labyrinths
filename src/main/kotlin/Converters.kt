@@ -16,6 +16,12 @@ class CoordinateConverter : CommandLine.ITypeConverter<Point> {
             println("Invalid point format: '$value', expected format: x,y")
             exitProcess(1)
         }
+
+        if (x <= 0 || y <= 0) {
+            println("Координаты не должны быть отрицательными!")
+            exitProcess(1)
+        }
+
         return Point(x - 1, y - 1)
     }
 }
