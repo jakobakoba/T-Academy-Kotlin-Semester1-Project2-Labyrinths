@@ -50,16 +50,16 @@ class Application : Runnable {
     name = "generate"
 )
 class Generate : Runnable {
-    @Option(names = ["--algorithm"], required = true)
+    @Option(names = ["-a", "--algorithm"], required = true)
     private var algorithm = "dfs"
 
-    @Option(names = ["--width"], required = true)
+    @Option(names = ["-w", "--width"], required = true)
     private var width = 0
 
-    @Option(names = ["--height"], required = true)
+    @Option(names = ["-h", "--height"], required = true)
     private var height = 0
 
-    @Option(names = ["--output"])
+    @Option(names = ["-o", "--output"])
     private var output = "console"
 
     override fun run() {
@@ -84,19 +84,19 @@ class Generate : Runnable {
     name = "solve"
 )
 class Solve : Runnable {
-    @Option(names = ["--algorithm"], required = true)
+    @Option(names = ["a", "--algorithm"], required = true)
     private var algorithm = "astar"
 
-    @Option(names = ["--file"], required = true)
+    @Option(names = ["-f", "--file"], required = true)
     private var file = ""
 
-    @Option(names = ["--start"], required = true, converter = [CoordinateConverter::class])
+    @Option(names = ["-s", "--start"], required = true, converter = [CoordinateConverter::class])
     private var start = Point(0, 0)
 
-    @Option(names = ["--end"], required = true, converter = [CoordinateConverter::class])
+    @Option(names = ["-e", "--end"], required = true, converter = [CoordinateConverter::class])
     private var end = Point(0, 0)
 
-    @Option(names = ["--output"])
+    @Option(names = ["-o", "--output"])
     private var output = "console"
 
     override fun run() {
