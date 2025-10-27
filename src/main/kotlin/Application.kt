@@ -84,7 +84,7 @@ class Generate : Runnable {
     name = "solve"
 )
 class Solve : Runnable {
-    @Option(names = ["a", "--algorithm"], required = true)
+    @Option(names = ["-a", "--algorithm"], required = true)
     private var algorithm = "astar"
 
     @Option(names = ["-f", "--file"], required = true)
@@ -100,7 +100,18 @@ class Solve : Runnable {
     private var output = "console"
 
     override fun run() {
-        val maze: Maze = File(file).readLines().toMaze()
+        val maze: Maze = try {
+            val fileObject = File(file)
+            if (!fileObject.exists()) {
+                println("Файл '$file' не существует!")
+                return
+            }
+            fileObject.readLines().toMaze()
+        } catch (_: Exception) {
+            println("Не удалось прочитать файл '$file'")
+            return
+        }
+
         val startPoint = start
 
         val endPoint = end
