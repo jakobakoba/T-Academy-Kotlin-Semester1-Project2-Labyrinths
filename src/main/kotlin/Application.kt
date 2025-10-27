@@ -1,6 +1,7 @@
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
 import java.io.File
+import maze.dto.CellType
 import maze.dto.Maze
 import maze.dto.Point
 import maze.generate.DFSGenerator
@@ -63,11 +64,11 @@ class Generate : Runnable {
     private var output = "console"
 
     override fun run() {
-        if (width <= 0 || height <= 0){
+        if (width <= 0 || height <= 0) {
             println("ОШИБКА: размеры лабиринта не должны быть 0 или отрицательными")
             return
         }
-        val maze = when (algorithm) {
+        val maze = when (algorithm.lowercase()) {
             "dfs" -> {
                 DFSGenerator().generate(width, height)
             }
@@ -117,19 +118,34 @@ class Solve : Runnable {
             return
         }
 
-        val startPoint = start
+        if (start.row !in 0 until maze.cells.size || start.col !in 0 until maze.cells.first().size) {
+            println("ОШИБКА: 'start' находится за пределами лабиринта")
+            return
+        }
+        if (maze.cells[start.row][start.col] == CellType.WALL) {
+            println("ОШИБКА: 'start' является СТЕНОЙ")
+            return
+        }
 
-        val endPoint = end
+        if (end.row !in 0 until maze.cells.size || end.col !in 0 until maze.cells.first().size) {
+            println("ОШИБКА: 'end' находится за пределами лабиринта")
+            return
+        }
+        if (maze.cells[end.row][end.col] == CellType.WALL) {
+            println("ОШИБКА: 'end' является СТЕНОЙ")
+            return
+        }
 
         val path = when (algorithm.lowercase()) {
-            "dijkstra" -> DijkstraSolver().solve(maze, startPoint, endPoint)
-            "astar" -> AStarSolver().solve(maze, startPoint, endPoint)
+            "dijkstra" -> DijkstraSolver().solve(maze, start, end)
+            "astar" -> AStarSolver().solve(maze, start, end)
             else -> {
                 println("ОШИБКА: неправильный алгоритм. Ожидается 'dijkstra' или 'astar'")
                 return
             }
         }
-        outputMazePath(maze, path, startPoint, endPoint, output)
+
+        outputMazePath(maze, path, start, end, output)
     }
 }
 
