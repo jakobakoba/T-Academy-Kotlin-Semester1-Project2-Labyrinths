@@ -63,6 +63,10 @@ class Generate : Runnable {
     private var output = "console"
 
     override fun run() {
+        if (width <= 0 || height <= 0){
+            println("ОШИБКА: размеры лабиринта не должны быть 0 или отрицательными")
+            return
+        }
         val maze = when (algorithm) {
             "dfs" -> {
                 DFSGenerator().generate(width, height)
