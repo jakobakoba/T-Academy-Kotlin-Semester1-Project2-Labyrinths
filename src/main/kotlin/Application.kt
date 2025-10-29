@@ -14,8 +14,9 @@ import picocli.CommandLine.Command
 import picocli.CommandLine.Option
 
 @Command(
-    name = "Maze",
+    name = "maze-app",
     subcommands = [Generate::class, Solve::class],
+    description = ["Maze generator and solver CLI application."],
     version = ["1.0"],
     mixinStandardHelpOptions = true,
 )
@@ -48,7 +49,8 @@ class Application : Runnable {
 }
 
 @Command(
-    name = "generate"
+    name = "generate",
+    description = ["Generate a maze with specified algorithm and dimensions."]
 )
 class Generate : Runnable {
     @Option(names = ["-a", "--algorithm"], required = true)
@@ -87,7 +89,8 @@ class Generate : Runnable {
 }
 
 @Command(
-    name = "solve"
+    name = "solve",
+    description = ["Solve a maze with specified algorithm and points."]
 )
 class Solve : Runnable {
     @Option(names = ["-a", "--algorithm"], required = true)
