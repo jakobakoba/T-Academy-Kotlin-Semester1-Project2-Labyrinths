@@ -121,6 +121,14 @@ class Solve : Runnable {
             return
         }
 
+        if (start == Point(-400, -400)) {
+            return
+        }
+
+        if (end == Point(-400, -400)) {
+            return
+        }
+
         if (start.row !in 0 until maze.cells.size || start.col !in 0 until maze.cells.first().size) {
             println("ОШИБКА: 'start' находится за пределами лабиринта")
             return
