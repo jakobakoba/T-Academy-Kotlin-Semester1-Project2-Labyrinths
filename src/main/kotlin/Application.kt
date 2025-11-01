@@ -1,5 +1,3 @@
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
 import java.io.File
 import maze.dto.CellType
 import maze.dto.Maze
@@ -8,7 +6,6 @@ import maze.generate.DFSGenerator
 import maze.generate.PrimGenerator
 import maze.solve.AStarSolver
 import maze.solve.DijkstraSolver
-import org.slf4j.LoggerFactory
 import picocli.CommandLine
 import picocli.CommandLine.Command
 import picocli.CommandLine.Option
@@ -22,29 +19,8 @@ import picocli.CommandLine.Option
 )
 class Application : Runnable {
     override fun run() {
-//        val config = loadConfig()
-//        LOGGER.info("Config content: $config")
-
-        // ... your logic here
-    }
-
-    //    private fun loadConfig(): AppConfig {
-//        if (configPath == null) return AppConfig(fontSize)
-//
-//        return try {
-//            YAML_READER.readValue(configPath, AppConfig::class.java)
-//        } catch (e: IOException) {
-//            throw IOException("Failed to read config file: ${configPath?.absolutePath}", e)
-//        }
-//    }
-//
-//    data class AppConfig(
-//        val fontSize: Int,
-//        val words: List<String>,
-//    )
-    companion object {
-        private val LOGGER = LoggerFactory.getLogger(Application::class.java)
-        private val YAML_READER = ObjectMapper(YAMLFactory()).findAndRegisterModules().reader()
+        println("Напишите --help для подсказки")
+        return
     }
 }
 
