@@ -38,7 +38,7 @@ class SolveTest {
             "--end=5,2",
         )
         CommandLine(Application()).execute(*args)
-        assertTrue(outContent.toString().contains("Invalid point format: '1 1', expected format: x,y"))
+        assertTrue(outContent.toString().contains("Invalid point format: 1 1, expected format: x,y"))
     }
 
     @Test
@@ -51,7 +51,7 @@ class SolveTest {
             "--end=5 2",
         )
         CommandLine(Application()).execute(*args)
-        assertTrue(outContent.toString().contains("Invalid point format: '5 2', expected format: x,y"))
+        assertTrue(outContent.toString().contains("Invalid point format: 5 2, expected format: x,y"))
     }
 
     @Test

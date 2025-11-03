@@ -136,5 +136,6 @@ class Solve : Runnable {
 }
 
 fun main(args: Array<String>) {
+    System.setProperty("picocli.ansi", "false")
     CommandLine(Application()).execute(*args)
 }
