@@ -4,5 +4,4 @@ package maze.dto
 enum class CellType {
     WALL,
     EMPTY,
-    PATH
 }

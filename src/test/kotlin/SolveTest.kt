@@ -105,4 +105,9 @@ class SolveTest {
         CommandLine(Application()).execute(*args)
         assertTrue(outContent.toString().contains("ОШИБКА: 'end' является СТЕНОЙ"))
     }
+
+    @Test
+    fun `solve command prints correct solution`(){
+
+    }
 }
