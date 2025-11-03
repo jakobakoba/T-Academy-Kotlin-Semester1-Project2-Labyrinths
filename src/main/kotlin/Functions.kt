@@ -3,6 +3,7 @@ import maze.dto.CellType
 import maze.dto.Maze
 import maze.dto.Path
 import maze.dto.Point
+import maze.dto.Symbols
 
 fun List<String>.toMaze(): Maze {
     val inner = this.subList(1, this.size - 1).map { it.substring(1, it.length - 1) }
@@ -27,22 +28,22 @@ fun outputMaze(maze: Maze, output: String = "console") {
     val m = maze.cells[0].size
 
     val sb = StringBuilder()
-    repeat(m + 2) { sb.append("#") }
+    repeat(m + 2) { sb.append(Symbols.WALL_SYMBOL) }
     sb.append("\n")
 
     for (i in 0 until n) {
-        sb.append("#")
+        sb.append(Symbols.WALL_SYMBOL)
         for (j in 0 until m) {
             if (maze.cells[i][j] == CellType.EMPTY) {
-                sb.append(" ")
+                sb.append(Symbols.EMPTY)
             } else {
-                sb.append("#")
+                sb.append(Symbols.WALL_SYMBOL)
             }
         }
-        sb.append("#\n")
+        sb.append(Symbols.WALL_SYMBOL).append("\n")
     }
     repeat(m + 2) {
-        sb.append("#")
+        sb.append(Symbols.WALL_SYMBOL)
     }
     sb.append("\n")
 
@@ -64,27 +65,27 @@ fun outputMazePath(maze: Maze, path: Path?, start: Point, end: Point, output: St
     val pathPoints = path?.points?.toSet() ?: emptySet()
 
     val sb = StringBuilder()
-    repeat(m + 2) { sb.append("#") }
+    repeat(m + 2) { sb.append(Symbols.WALL_SYMBOL) }
     sb.append("\n")
 
     for (i in 0 until n) {
-        sb.append("#")
+        sb.append(Symbols.WALL_SYMBOL)
         for (j in 0 until m) {
             val point = Point(i, j)
             sb.append(
                 when {
-                    point == start -> "0"
-                    point == end -> "X"
-                    point in pathPoints -> "."
-                    maze.cells[i][j] == CellType.EMPTY -> " "
-                    else -> "#"
-                }
+                    point == start -> Symbols.START
+                    point == end -> Symbols.END
+                    point in pathPoints -> Symbols.PATH_SYMBOL
+                    maze.cells[i][j] == CellType.EMPTY -> Symbols.EMPTY
+                    else -> Symbols.WALL_SYMBOL
+                },
             )
         }
-        sb.append("#\n")
+        sb.append(Symbols.WALL_SYMBOL).append("\n")
     }
     repeat(m + 2) {
-        sb.append("#")
+        sb.append(Symbols.WALL_SYMBOL)
     }
     sb.append("\n")
 

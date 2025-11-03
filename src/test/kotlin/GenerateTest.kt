@@ -41,7 +41,7 @@ class GenerateTest {
             "generate",
             "--algorithm=asd",
             "--width=5",
-            "--height=4"
+            "--height=4",
         )
         CommandLine(Application()).execute(*args)
         assertTrue(outContent.toString().contains("ОШИБКА: неправильный алгоритм"))
@@ -53,7 +53,7 @@ class GenerateTest {
             "generate",
             "--algorithm=asd",
             "--width=-1",
-            "--height=4"
+            "--height=4",
         )
         CommandLine(Application()).execute(*args)
         assertTrue(outContent.toString().contains("ОШИБКА: размеры лабиринта не должны быть 0 или отрицательными"))
@@ -65,7 +65,7 @@ class GenerateTest {
             "generate",
             "--algorithm=asd",
             "--width=5",
-            "--height=-1"
+            "--height=-1",
         )
         CommandLine(Application()).execute(*args)
         assertTrue(outContent.toString().contains("ОШИБКА: размеры лабиринта не должны быть 0 или отрицательными"))
@@ -79,7 +79,7 @@ class GenerateTest {
             "--algorithm=dfs",
             "--width=3",
             "--height=3",
-            "--output=$file"
+            "--output=$file",
         )
 
         CommandLine(Application()).execute(*args)
@@ -97,7 +97,7 @@ class GenerateTest {
             "--algorithm=dfs",
             "--width=3",
             "--height=3",
-            "--output=asd"
+            "--output=asd",
         )
         CommandLine(Application()).execute(*args)
 

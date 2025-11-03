@@ -22,7 +22,7 @@ class DFSGenerator : Generator {
                 Pair(2, 0),
                 Pair(-2, 0),
                 Pair(0, 2),
-                Pair(0, -2)
+                Pair(0, -2),
             )
 
             for ((r, c) in neighbors.shuffled()) {

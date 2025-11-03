@@ -26,7 +26,7 @@ class Application : Runnable {
 
 @Command(
     name = "generate",
-    description = ["Generate a maze with specified algorithm and dimensions."]
+    description = ["Generate a maze with specified algorithm and dimensions."],
 )
 class Generate : Runnable {
     @Option(names = ["-a", "--algorithm"], required = true)
@@ -66,7 +66,7 @@ class Generate : Runnable {
 
 @Command(
     name = "solve",
-    description = ["Solve a maze with specified algorithm and points."]
+    description = ["Solve a maze with specified algorithm and points."],
 )
 class Solve : Runnable {
     @Option(names = ["-a", "--algorithm"], required = true)

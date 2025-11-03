@@ -40,7 +40,7 @@ class PrimGenerator : Generator {
                 "up",
                 "down",
                 "left",
-                "right"
+                "right",
             )
             while (dirs.isNotEmpty()) {
                 val dirIndex = (0 until dirs.size).random()

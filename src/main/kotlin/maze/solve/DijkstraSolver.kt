@@ -31,7 +31,7 @@ class DijkstraSolver : Solver {
                 Pair(r + 1, c),
                 Pair(r - 1, c),
                 Pair(r, c + 1),
-                Pair(r, c - 1)
+                Pair(r, c - 1),
             )
 
             for ((nr, nc) in directions) {
