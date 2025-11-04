@@ -9,7 +9,6 @@ fun List<String>.toMaze(): Maze {
     val inner = this.subList(1, this.size - 1).map { it.substring(1, it.length - 1) }
     val height = inner.size
     val width = inner[0].length
-
     val maze = Maze(Array(height) { Array(width) { CellType.WALL } })
 
     for (i in 0 until height) {

@@ -40,7 +40,6 @@ class Generate : Runnable {
 
     @Option(names = ["-o", "--output"])
     private var output = "console"
-
     override fun run() {
         if (width <= 0 || height <= 0) {
             println("ОШИБКА: размеры лабиринта не должны быть 0 или отрицательными")
