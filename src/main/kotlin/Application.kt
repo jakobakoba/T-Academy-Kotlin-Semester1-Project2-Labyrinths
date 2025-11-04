@@ -84,14 +84,14 @@ class Solve : Runnable {
     private var output = "console"
 
     override fun run() {
-        val maze: Maze = try {
+        val maze: Maze = runCatching {
             val fileObject = File(file)
             if (!fileObject.exists()) {
                 println("Файл '$file' не существует!")
                 return
             }
             fileObject.readLines().toMaze()
-        } catch (_: Exception) {
+        }.getOrElse {
             println("Не удалось прочитать файл '$file'")
             return
         }
